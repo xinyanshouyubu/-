@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手语参考视频展示</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #34d399;
+            --accent: #a7f3d0;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+            position: relative;
+        }
+        
+        .instructions {
+            background: var(--bg-light);
+            padding: 30px;
+            margin: 30px;
+            border-radius: 15px;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .instructions h2 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions h2::before {
+            content: '📋';
+            font-size: 1.5rem;
+        }
+        
+        .instructions ol {
+            padding-left: 25px;
+        }
+        
+        .instructions li {
+            margin-bottom: 12px;
+            padding: 8px 0;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .instructions li:last-child {
+            border-bottom: none;
+        }
+        
+        .video-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px 20px;
+        }
+        
+        .video-card {
+            flex: 1;
+            min-width: 320px;
+            max-width: 500px;
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            background: #000;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+        }
+        
+        .video-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+        
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .video-info {
+            padding: 25px;
+        }
+        
+        .video-title {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .video-title::before {
+            content: '🎬';
+        }
+        
+        .video-description {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--bg-light), #f0fdf4);
+            color: var(--text-light);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        footer p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .video-container {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 15px;
+                gap: 25px;
+            }
+            
+            .video-card {
+                width: 100%;
+                min-width: unset;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .instructions {
+                margin: 20px 15px;
+                padding: 25px 20px;
+            }
+            
+            header {
+                padding: 40px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .video-title {
+                font-size: 1.3rem;
+            }
+            
+            .video-info {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>手语参考视频展示</h1>
+            <p class="subtitle">以下为参赛手语视频录制参考示例</p>
+        </header>
+        
+        <div class="instructions">
+            <h2>参赛视频要求</h2>
+            <ol>
+                <li>视频开头请简单做个自我介绍（我们需要确保为本人拍摄哦）。</li>
+                <li>展示手语的同时请说明所展示的内容（方便我们工作人员审核）。</li>
+                <li>因为面部表情是手语表达的重要环节，所以视频拍摄请尽量露脸。</li>
+                <li>欢迎大家踊跃参与我们的活动！期待您的精彩表现！</li>
+            </ol>
+        </div>
+        
+        <div class="video-container">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%2310b981'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3E手语参考视频%3C/text%3E%3C/svg%3E">
+                        <source src="video1.mp4" type="video/mp4">
+                        您的浏览器不支持HTML5视频播放，请使用现代浏览器如Chrome、Firefox等。
+                    </video>
+                </div>
+                <div class="video-info">
+                    <h2 class="video-title">比赛视频参考</h2>
+                    <p class="video-description">大家可以参考这个视频形式进行拍摄。手语展示一句话即可，确保表达清晰准确。</p>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <video controls poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='225' viewBox='0 0 400 225'%3E%3Crect width='400' height='225' fill='%23059669'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3E欢迎参与%3C/text%3E%3C/svg%3E">
+                        <source src="video2.mp4" type="video/mp4">
+                        您的浏览器不支持HTML5视频播放，请使用现代浏览器如Chrome、Firefox等。
+                    </video>
+                </div>
+                <div class="video-info">
+                    <h2 class="video-title">欢迎大家积极参与</h2>
+                    <p class="video-description">"聋听之间本来就不是高下之分，只是左右之别。没人觉得学英语是为了帮助外国人，所以学手语也不是为了给予施舍，只是因为手语本身的魅力和表达我们愿意去理解和共情的诚意。"（来自一位北大女孩的观影感想）</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 心言手语部 | 用心沟通，用手表达</p>
+        </footer>
+    </div>
+</body>
+</html>
